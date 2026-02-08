@@ -1,0 +1,315 @@
+<script>
+  atOptions = {
+    'key' : 'bf7a10876e259bd22b05ab1f43115e02',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/bf7a10876e259bd22b05ab1f43115e02/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maha Shivaratri Special</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Kalam:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Ad Space */
+        .ad-space {
+            width: 100%;
+            height: 60px;
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed #444;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.7rem;
+            border-radius: 10px;
+        }
+
+        /* --- Wishing Card Wrapper --- */
+        .card-wrapper {
+            position: relative; /* Container for targeted fireworks */
+            width: 100%;
+            background: #111;
+            border: 2px solid #D4AF37;
+            border-radius: 20px;
+            overflow: hidden; /* Keeps fireworks inside the card boundary */
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Fireworks Canvas - Exactly on top of the photo and theme */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100; /* Over everything */
+            pointer-events: none;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .om {
+            font-size: 4rem;
+            color: #FF9933;
+            text-shadow: 0 0 15px #FF4500;
+            display: block;
+        }
+
+        /* Dynamic Name Style */
+        #fromSection { display: none; margin: 10px 0; }
+        .from-text { font-size: 1.2rem; color: #fff; }
+        .sender-name {
+            font-family: 'Kalam', cursive;
+            font-size: 2.5rem;
+            color: #00FF00;
+            font-weight: bold;
+            display: block;
+            text-shadow: 2px 2px 5px #000;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: #D4AF37;
+            font-size: 1.6rem;
+            margin: 5px 0;
+        }
+
+        /* --- Image Box (Fixed for mahashivratri.gifs) --- */
+        .gif-box {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #444;
+            margin: 15px 0;
+            background: #000;
+        }
+
+        .gif-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #D4AF37;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 16px; /* Stops iOS Auto-Zoom */
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: #fff;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .mantra {
+            color: #D4AF37;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="ad-space">ADVERTISEMENT SPACE (TOP)</div>
+
+        <div class="card-wrapper">
+            <canvas id="fireworksCanvas"></canvas>
+
+            <div class="card-content">
+                <span class="om">ॐ</span>
+
+                <div id="fromSection">
+                    <p class="from-text">Happy Maha Shivaratri</p>
+                    <span style="font-size: 0.9rem; opacity: 0.8;">from</span>
+                    <span class="sender-name" id="nameDisplay"></span>
+                </div>
+
+                <h1 id="defaultTitle">Happy Maha Shivaratri</h1>
+
+                <div class="gif-box">
+                    <img src="mahashivratri.gifs" alt="Mahashivratri Animation" 
+                         onerror="this.src='https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3pjd2Y4Z3Y0Z3V4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKVUn7XYMhxuQs8/giphy.gif';">
+                </div>
+
+                <p style="font-family: 'Kalam', cursive; color: #FF9933; margin-bottom: 10px;">
+                    शिव की महिमा अपरंपार! <br> आपको महाशिवरात्रि की हार्दिक शुभकामनाएँ।
+                </p>
+
+                <input type="text" id="userInput" placeholder="अपना नाम यहाँ लिखें...">
+                
+                <button class="share-btn" onclick="shareIt()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp पर भेजें
+                </button>
+
+                <p class="mantra">|| ॐ नमः शिवाय ||</p>
+            </div>
+        </div>
+
+        <div class="ad-space">ADVERTISEMENT SPACE (BOTTOM)</div>
+    </div>
+
+    <script>
+        // --- Fireworks Logic (Over the Card/GIF) ---
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            const box = canvas.parentElement;
+            canvas.width = box.offsetWidth;
+            canvas.height = box.offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = { x: (Math.random() - 0.5) * 10, y: (Math.random() - 0.5) * 10 };
+                this.alpha = 1;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.015;
+            }
+        }
+
+        function boom() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+            for (let i = 0; i < 35; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.08) boom();
+            particles.forEach((p, i) => {
+                if (p.alpha > 0) {
+                    p.update(); p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            });
+            requestAnimationFrame(render);
+        }
+        render();
+
+        // --- Name & URL Logic ---
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('n');
+            if (name) {
+                document.getElementById('defaultTitle').style.display = 'none';
+                document.getElementById('fromSection').style.display = 'block';
+                document.getElementById('nameDisplay').innerText = decodeURIComponent(name);
+                document.title = "Happy Maha Shivaratri from " + decodeURIComponent(name);
+            }
+        };
+
+        function shareIt() {
+            const name = document.getElementById('userInput').value.trim();
+            if (!name) { alert("कृपया अपना नाम लिखें!"); return; }
+
+            const shareUrl = window.location.origin + window.location.pathname + "?n=" + encodeURIComponent(name);
+            const msg = `🔱 *${name}* ने आपके लिए महाशिवरात्रि की एक सुंदर शुभकामना भेजी है! ✨\n\nदेखने के लिए नीचे नीले लिंक को दबाएं 👇\n\n${shareUrl}\n\n🕉️ हर हर महादेव 🕉️`;
+            
+            window.location.href = "whatsapp://send?text=" + encodeURIComponent(msg);
+        }
+    </script>
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : 'bf7a10876e259bd22b05ab1f43115e02',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/bf7a10876e259bd22b05ab1f43115e02/invoke.js"></script>
